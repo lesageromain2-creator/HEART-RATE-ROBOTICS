@@ -16,6 +16,8 @@ function [x, y, width, height] = faceDetection(rawImg)
 %	-height: height of the ROI (in pixels)
 %
 %
+%  Test values :
+%   x = 550, y = 320, width = 221, height = 227
 % author: Guillaume Gibert, guillaume.gibert@ecam.fr
 % date: 05/02/2024
 %%%%%%%%%%%%%%%%%%%%%%%%%
@@ -30,7 +32,7 @@ function [x, y, width, height] = faceDetection(rawImg)
 %image(mRawImg);
 % WE CAN DETERMINE BY HAND THE VALUE OF x, y, width and  height
 
-x = 835;
-y = 237;
-width = 1100-x;
-height = 710 - y;
+x = 550;
+y = 320;
+width = 771 - x;
+height = 547 - y;
