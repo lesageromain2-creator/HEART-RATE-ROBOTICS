@@ -63,11 +63,11 @@ while true
 	rgbNorm = normalizeSignals(rgbWindow, avgRGB, stdRGB);
 
 	% applies ICA
-	%% TO BE DONE
-	% in the meantine we will use the green channel (see Verkruysse et al. article)
+	[signalOut, components] = applyICA(rgbNorm, []);
+	% use ICA output (pulse-like component) for spectral analysis
 
-	% computes power spectrum
-	[f, powerSpectrum] = computePowerSpectrum(rgbNorm(:,2), fps, hrFrequencyRange, 0);
+	% computes power spectrum on ICA-extracted signal
+	[f, powerSpectrum] = computePowerSpectrum(signalOut, fps, hrFrequencyRange, 0);
 
 	% finds the peak in a given frequency range and determines the HR frequency
 	hrBPM = findPeak(f, powerSpectrum, hrFrequencyRange);
