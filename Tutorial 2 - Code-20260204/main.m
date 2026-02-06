@@ -63,11 +63,20 @@ while true
 	rgbNorm = normalizeSignals(rgbWindow, avgRGB, stdRGB);
 
 	% applies ICA
-	[signalOut, components] = applyICA(rgbNorm, []);
+	[signalOut, components] = applyICA(rgbNorm, 2);
 	% use ICA output (pulse-like component) for spectral analysis
 
 	% computes power spectrum on ICA-extracted signal
 	[f, powerSpectrum] = computePowerSpectrum(signalOut, fps, hrFrequencyRange, 0);
+
+    % computes power spectrum on blue signal
+    %[f, powerSpectrum] = computePowerSpectrum(rgbNorm(:,1), fps, hrFrequencyRange, 0);
+
+    % computes power spectrum on green signal
+    %[f, powerSpectrum] = computePowerSpectrum(rgbNorm(:,2), fps, hrFrequencyRange, 0);
+
+    % computes power spectrum on red signal
+    %[f, powerSpectrum] = computePowerSpectrum(rgbNorm(:,3), fps, hrFrequencyRange, 0);
 
 	% finds the peak in a given frequency range and determines the HR frequency
 	hrBPM = findPeak(f, powerSpectrum, hrFrequencyRange);
@@ -85,6 +94,7 @@ end
 % plots HR evolution over time
 figure;
 plot(hr);
+mean(hr)
 xlabel('time (shiftBuffer)');
 ylabel('Heart Rate (bpm)');
 
